@@ -19,4 +19,4 @@ def sales_data_incremental():
 def sales_data_silver():
     df_history = spark.readStream.table("housing_intelligence.raw.sales_data")
     df_new = spark.readStream.table("housing_intelligence.raw.sales_data_incremental")
-    return process_sales_data(spark, df_history, df_new)
+    return process_sales_data(df_history, df_new)
