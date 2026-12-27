@@ -136,6 +136,9 @@ def transform_poi(df: DataFrame) -> DataFrame:
             "_source_file",
             "_ingest_at",
         )
+    ).filter(
+        F.col("source_poi_id").isNotNull()
+        & F.col("poi_name") != ""
     )
 
     dedup_columns = [
@@ -156,7 +159,9 @@ def transform_poi(df: DataFrame) -> DataFrame:
     df = temp_df.withColumn(
         "_non_null_count",
         sum(
-            F.when(F.col(c).isNotNull(), 1).otherwise(0)
+            F.when(F.col(c).isNotNull() & 
+                    (F.trim(F.col(c).cast("string")) != ""), 
+                    1).otherwise(0)
             for c in dedup_columns
         )
     )

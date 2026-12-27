@@ -1,0 +1,55 @@
+
+resources:
+  # AI Search Endpoint
+  vector_search_endpoints:
+
+    housing_search:
+      name: housing_intelligence_search
+      endpoint_type: STANDARD
+
+  # Community Profile Index
+  vector_search_indexes:
+
+    community_profile_index:
+      name: dbt_databricks_hi.mart_rag.community_profile_index
+
+      endpoint_name: ${resources.vector_search_endpoints.housing_search.name}
+
+      primary_key: community_id
+      index_type: DELTA_SYNC
+
+      delta_sync_index_spec:
+      
+        source_table: dbt_databricks_hi.mart_rag.community_profile_embeddings
+        pipeline_type: TRIGGERED
+
+        embedding_vector_columns:
+          - name: community_embedding
+            embedding_dimension: 1024
+
+        columns_to_sync:
+          - community_name
+          - community_id
+          - community_description
+
+    # POI Index
+    community_poi_index:
+      name: dbt_databricks_hi.mart_rag.community_poi_index
+
+      endpoint_name: ${resources.vector_search_endpoints.housing_search.name}
+
+      primary_key: community_id
+      index_type: DELTA_SYNC
+
+      delta_sync_index_spec:
+        source_table: dbt_databricks_hi.mart_rag.community_profile_embeddings
+        pipeline_type: TRIGGERED
+
+        embedding_vector_columns:
+          - name: poi_embedding
+            embedding_dimension: 1024
+
+        columns_to_sync:
+          - community_name
+          - community_id
+          - poi_description

@@ -9,6 +9,8 @@ from pyspark.sql.types import (
     ArrayType
 )
 
+GRID_SIZE = 0.01
+
 OPEN_METEO_RECORD_SCHEMA = StructType([
     StructField("source", StringType(), True),
     StructField("model_grid_latitude", DoubleType(), True),
@@ -406,5 +408,29 @@ def transform_air_quality_fact(
             F.col("_ingest_timestamp"),
         )
     )
-
-    return aqicn.unionByName(open_meteo)
+    res = aqicn.unionByName(open_meteo)
+    # Add geo grid
+    res = (
+        res
+        .withColumn(
+            "grid_lat",
+            F.floor(
+                F.col("latitude") / GRID_SIZE
+            ).cast("long")
+        )
+        .withColumn(
+            "grid_lng",
+            F.floor(
+                F.col("longitude") / GRID_SIZE
+            ).cast("long")
+        )
+        .withColumn(
+            "geo_grid_id",
+            F.concat_ws(
+                "_",
+                F.col("grid_lat"),
+                F.col("grid_lng")
+            )
+        )
+    )
+    return res
