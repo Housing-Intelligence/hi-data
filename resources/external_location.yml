@@ -3,9 +3,9 @@ resources:
     housing_raw_location:
       name: housing_raw_location
       url: s3://housing-intelligence-data1/raw_data
-      credential_name: housing_s3_credential
+      credential_name: housing_s3_credential_v2
     
     housing_processed_location:
       name: housing_processed_location
       url: s3://housing-intelligence-data1/processed_data
-      credential_name: housing_s3_credential
+      credential_name: housing_s3_credential_v2

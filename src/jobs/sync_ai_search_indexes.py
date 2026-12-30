@@ -4,8 +4,8 @@ from databricks.sdk import WorkspaceClient
 w = WorkspaceClient()
 
 INDEX_NAMES = [
-    "dbt_hi.mart_rag.community_profile_index",
-    "dbt_hi.mart_rag.community_poi_index"
+    "dbt_databricks_hi.mart_rag.community_profile_index_v2",
+    "dbt_databricks_hi.mart_rag.community_poi_index_v2"
 ]
 
 for index_name in INDEX_NAMES:

@@ -11,7 +11,7 @@ resources:
   vector_search_indexes:
 
     community_profile_index:
-      name: dbt_databricks_hi.mart_rag.community_profile_index
+      name: dbt_databricks_hi.mart_rag.community_profile_index_v2
 
       endpoint_name: ${resources.vector_search_endpoints.housing_search.name}
 
@@ -34,7 +34,7 @@ resources:
 
     # POI Index
     community_poi_index:
-      name: dbt_databricks_hi.mart_rag.community_poi_index
+      name: dbt_databricks_hi.mart_rag.community_poi_index_v2
 
       endpoint_name: ${resources.vector_search_endpoints.housing_search.name}
 
