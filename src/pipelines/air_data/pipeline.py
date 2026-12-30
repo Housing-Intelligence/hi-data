@@ -15,7 +15,7 @@ from transformation import (
     transform_air_quality_fact
 )
 
-AIR_QUALITY_PATH = "s3://housing-intelligence-data/raw_data/public_data/air_quality/"
+AIR_QUALITY_PATH = "s3://housing-intelligence-data1/raw_data/public_data/air_quality/"
 
 @dp.table(
     name="air_quality_raw",

@@ -5,4 +5,4 @@ resources:
       catalog_name: housing_intelligence
       schema_name: raw
       volume_type: EXTERNAL
-      storage_location: s3://housing-intelligence-data/raw_data/
+      storage_location: s3://housing-intelligence-data1/raw_data/

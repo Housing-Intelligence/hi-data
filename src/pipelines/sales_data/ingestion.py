@@ -5,7 +5,7 @@ Load sales data from public folder
 from pyspark import pipelines as dp
 from transformation import ingest_raw_sales, process_sales_data
 
-SALES_PATH = "s3://housing-intelligence-data/raw_data/sales_data/shell_data/new"
+SALES_PATH = "s3://housing-intelligence-data1/raw_data/sales_data/shell_data/new"
 
 @dp.table(
     partition_cols=["transaction_year"]

@@ -16,4 +16,4 @@ resources:
 
       trigger:
         file_arrival:
-          url: s3://housing-intelligence-data/raw_data/sales_data/shell_data/new/
+          url: s3://housing-intelligence-data1/raw_data/sales_data/shell_data/new/

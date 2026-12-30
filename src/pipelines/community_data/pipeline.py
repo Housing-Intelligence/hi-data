@@ -5,8 +5,8 @@ Load community data from public folder
 from pyspark import pipelines as dp
 from transformation import prepare_community, prepare_translation, transform_community
 
-COMMINITY_PATH = "s3://housing-intelligence-data/raw_data/public_data/community_data/"
-TRANSLATION_PATH = "s3://housing-intelligence-data/raw_data/public_data/community_translation/"
+COMMINITY_PATH = "s3://housing-intelligence-data1/raw_data/public_data/community_data/"
+TRANSLATION_PATH = "s3://housing-intelligence-data1/raw_data/public_data/community_translation/"
 
 @dp.table
 def community_raw():
