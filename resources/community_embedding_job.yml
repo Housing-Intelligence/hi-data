@@ -4,7 +4,7 @@ resources:
       name: ${bundle.target}-community-profile-embedding
 
       permissions:
-        - service_principal_name: airflow-job-orchestrator
+        - service_principal_name: 778e73f7-e8ea-40a4-a2cd-7769b21e9a38
           level: CAN_MANAGE_RUN
 
       tasks:
