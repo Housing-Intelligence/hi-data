@@ -2,6 +2,11 @@ resources:
   jobs:
     sales_data_job:
       name: ${bundle.target}_sales_data_job
+
+      permissions:
+        - service_principal_name: airflow-job-orchestrator
+          level: CAN_MANAGE_RUN
+
       tasks:
 
         - task_key: sales_incremental_ingestion
