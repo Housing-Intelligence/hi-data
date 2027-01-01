@@ -138,7 +138,7 @@ def transform_poi(df: DataFrame) -> DataFrame:
         )
     ).filter(
         F.col("source_poi_id").isNotNull()
-        & F.col("poi_name") != ""
+        & (F.col("poi_name") != "")
     )
 
     dedup_columns = [
