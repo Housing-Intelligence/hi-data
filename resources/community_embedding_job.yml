@@ -3,6 +3,10 @@ resources:
     community_embedding_job:
       name: ${bundle.target}-community-profile-embedding
 
+      permissions:
+        - service_principal_name: airflow-job-orchestrator
+          level: CAN_MANAGE_RUN
+
       tasks:
         - task_key: generate_embeddings
 
